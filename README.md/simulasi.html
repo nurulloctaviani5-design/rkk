@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulasi Relativitas: Bumi vs Roket (Vertikal)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a2a, #1a1a4a);
+            color: white;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 2px solid #00ffaa;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #00ffaa;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #88ffcc;
+            font-size: 1.1rem;
+        }
+
+        .comparison-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 1100px) {
+            .comparison-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .earth-section, .rocket-section {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            height: 600px; /* Dipertinggi sedikit untuk gerak vertikal */
+            position: relative;
+            overflow: hidden;
+        }
+
+        .earth-section { border: 2px solid #00aaff; }
+        .rocket-section { border: 2px solid #ff00aa; }
+
+        .section-title {
+            color: #00aaff;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .rocket-section .section-title { color: #ff00aa; }
+
+        .canvas-container {
+            width: 100%;
+            height: 400px; /* Tinggi canvas diperbesar */
+            background: black;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .person-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .person-icon { font-size: 3rem; }
+        .person-name { font-weight: bold; margin-bottom: 5px; }
+        .earth-section .person-name { color: #00aaff; }
+        .rocket-section .person-name { color: #ff00aa; }
+        .person-age { font-size: 1.5rem; font-weight: bold; color: #00ffaa; }
+
+        .controls {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            border: 2px solid #ffaa00;
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 10px 0;
+        }
+
+        input[type="range"] {
+            flex: 1;
+            height: 10px;
+            background: linear-gradient(90deg, #00aaff, #ff00aa);
+            border-radius: 5px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #startBtn { background: linear-gradient(45deg, #00ffaa, #00aaff); }
+        #resetBtn { background: linear-gradient(45deg, #ff00aa, #ffaa00); color: white;}
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #00ffaa;
+            margin: 10px 0;
+        }
+
+        .stat-label { color: #88ccff; font-size: 0.9rem; }
+
+        .hud {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SIMULASI RELATIVITAS KHUSUS</h1>
+            <p class="subtitle">Gerak Vertikal: Kontraksi Panjang & Dilatasi Waktu</p>
+        </header>
+
+        <div class="comparison-container">
+            <div class="earth-section">
+                <h2 class="section-title">🌍 BUMI (DIAM)</h2>
+                <div class="canvas-container">
+                    <canvas id="earthCanvas"></canvas>
+                    <div class="hud">
+                        <div>Status: DIAM</div>
+                        <div>Kecepatan: 0.00c</div>
+                    </div>
+                </div>
+                
+                <div class="person-info">
+                    <div class="person-icon">👨‍🔬</div>
+                    <div class="person-details">
+                        <div class="person-name">DR. BUDI (BUMI)</div>
+                        <div class="person-age" id="earthAgeDisplay">20.00 tahun</div>
+                        <div style="font-size: 0.9rem; color: #aaa;">Waktu: <span id="earthTimeText">00:00:00</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rocket-section">
+                <h2 class="section-title">🚀 ROKET (KE ATAS)</h2>
+                <div class="canvas-container">
+                    <canvas id="rocketCanvas"></canvas>
+                    <div class="hud">
+                        <div>Status: <span id="rocketStatus">SIAP</span></div>
+                        <div>Kecepatan: <span id="rocketSpeedHUD">0.00c</span></div>
+                        <div>Kontraksi (Vertikal): <span id="lengthContractionHUD">0%</span></div>
+                    </div>
+                </div>
+                
+                <div class="person-info">
+                    <div class="person-icon">👨‍🚀</div>
+                    <div class="person-details">
+                        <div class="person-name">ASTRONOT ANDI (ROKET)</div>
+                        <div class="person-age" id="rocketAgeDisplay">20.00 tahun</div>
+                        <div style="font-size: 0.9rem; color: #aaa;">Waktu: <span id="rocketTimeText">00:00:00</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <div style="color: #00ffaa; margin-bottom: 5px;">KECEPATAN ROKET: <span id="speedValue">0.00</span> c</div>
+                <div class="slider-container">
+                    <span>0c</span>
+                    <input type="range" id="speedSlider" min="0" max="99" value="0" step="1">
+                    <span>0.99c</span>
+                </div>
+            </div>
+
+            <div class="buttons">
+                <button id="startBtn">▶️ MULAI SIMULASI</button>
+                <button id="resetBtn">🔄 RESET</button>
+            </div>
+
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-label">FAKTOR LORENTZ (γ)</div>
+                    <div class="stat-value" id="lorentzFactor">1.00</div>
+                    <div class="stat-label">Semakin besar γ, roket semakin pendek</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">SELISIH USIA</div>
+                    <div class="stat-value" id="ageDifference">0.00 tahun</div>
+                    <div class="stat-label">Dr. Budi lebih tua dari Andi</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== VARIABEL GLOBAL ====================
+        let simulationRunning = false;
+        let rocketSpeed = 0; 
+        let earthTime = 0; 
+        let rocketTime = 0; 
+        let startTime = 20; 
+        let animationFrameId = null;
+        
+        // Posisi Roket (Y) - Mulai dari bawah canvas
+        let rocketYPosition = 500; 
+
+        // ==================== CANVAS SETUP ====================
+        const earthCanvas = document.getElementById('earthCanvas');
+        const rocketCanvas = document.getElementById('rocketCanvas');
+        const earthCtx = earthCanvas.getContext('2d');
+        const rocketCtx = rocketCanvas.getContext('2d');
+        
+        function resizeCanvases() {
+            const containers = document.querySelectorAll('.canvas-container');
+            containers.forEach(container => {
+                const canvas = container.querySelector('canvas');
+                canvas.width = container.clientWidth;
+                canvas.height = container.clientHeight;
+            });
+        }
+        
+        // ==================== FISIKA ====================
+        function calculateLorentzFactor(speed) {
+            if (speed >= 1) return 100;
+            return 1 / Math.sqrt(1 - speed * speed);
+        }
+        
+        function formatTime(seconds) {
+            const hrs = Math.floor(seconds / 3600);
+            const mins = Math.floor((seconds % 3600) / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${hrs.toString().padStart(2, '0')}:${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+        
+        // ==================== GAMBAR JAM ANALOG ====================
+        function drawAnalogClock(ctx, x, y, radius, timeSeconds, label) {
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.8)';
+            ctx.fill();
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText(label, x, y - radius - 8);
+
+            // Indikator angka
+            ctx.font = 'bold 12px Arial';
+            ctx.fillText("12", x, y - radius + 15);
+            ctx.fillText("6", x, y + radius - 5);
+            ctx.fillText("3", x + radius - 10, y + 4);
+            ctx.fillText("9", x - radius + 10, y + 4);
+
+            const secAngle = (timeSeconds % 60) * 6 * Math.PI / 180;
+            const minAngle = (timeSeconds / 60 % 60) * 6 * Math.PI / 180;
+            const hourAngle = (timeSeconds / 3600 % 12) * 30 * Math.PI / 180;
+
+            // Hour Hand
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x + Math.sin(hourAngle) * (radius * 0.5), y - Math.cos(hourAngle) * (radius * 0.5));
+            ctx.strokeStyle = '#fff';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            // Minute Hand
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x + Math.sin(minAngle) * (radius * 0.7), y - Math.cos(minAngle) * (radius * 0.7));
+            ctx.strokeStyle = '#ccc';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Second Hand (Red)
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x + Math.sin(secAngle) * (radius * 0.85), y - Math.cos(secAngle) * (radius * 0.85));
+            ctx.strokeStyle = '#ff0055';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+        }
+
+        // ==================== DRAW BUMI ====================
+        function drawEarthScene() {
+            const ctx = earthCtx;
+            const width = earthCanvas.width;
+            const height = earthCanvas.height;
+            
+            ctx.fillStyle = '#001122';
+            ctx.fillRect(0, 0, width, height);
+            drawStars(ctx, width, height, false);
+            
+            const centerX = width / 2;
+            const centerY = height / 2;
+            const earthRadius = Math.min(width, height) * 0.25;
+            
+            // Gambar Bumi
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, earthRadius, 0, Math.PI * 2);
+            ctx.fillStyle = '#1a5fb4';
+            ctx.fill();
+            
+            // Benua
+            ctx.fillStyle = '#26a269';
+            ctx.beginPath();
+            ctx.arc(centerX - earthRadius * 0.3, centerY - earthRadius * 0.2, earthRadius * 0.25, 0, Math.PI * 2);
+            ctx.fill();
+            
+            drawPerson(ctx, centerX, centerY - earthRadius - 40, '#00aaff');
+
+            // Jam di pojok kanan atas
+            drawAnalogClock(ctx, width - 50, 50, 35, earthTime, "Jam Bumi");
+        }
+        
+        // ==================== DRAW ROKET (UPDATE VERTIKAL) ====================
+        function drawRocketScene() {
+            const ctx = rocketCtx;
+            const width = rocketCanvas.width;
+            const height = rocketCanvas.height;
+            const lorentzFactor = calculateLorentzFactor(rocketSpeed);
+            const centerX = width / 2;
+            
+            // Clear
+            ctx.fillStyle = '#000011';
+            ctx.fillRect(0, 0, width, height);
+            
+            // Gambar bintang (Bergerak ke BAWAH agar roket terasa naik)
+            drawStars(ctx, width, height, true);
+            
+            // Logika Pergerakan Roket (Ke Atas)
+            if (simulationRunning && rocketSpeed > 0) {
+                // Rocket Y berkurang (karena 0 di atas)
+                const moveSpeed = 2 + (rocketSpeed * 20); 
+                rocketYPosition -= moveSpeed;
+                
+                // Looping: Jika lewat atas (-150), muncul lagi dari bawah
+                if (rocketYPosition < -150) {
+                    rocketYPosition = height + 150;
+                }
+            } else if (rocketSpeed === 0 && !simulationRunning) {
+                // Posisi diam di tengah bawah
+                rocketYPosition = height * 0.7;
+            }
+
+            // === TRANSFORMASI RELATIVISTIK ===
+            ctx.save();
+            
+            // 1. Pindah ke posisi roket
+            ctx.translate(centerX, rocketYPosition);
+            
+            // 2. KONTRAKSI PANJANG VERTIKAL
+            // Scale X tetap 1 (lebar), Scale Y mengecil (tinggi)
+            const scaleY = 1 / lorentzFactor;
+            ctx.scale(1, scaleY);
+            
+            // 3. Gambar Roket (Mengarah ke Atas, titik pusat 0,0)
+            drawUpwardRocketBody(ctx, 0, 0);
+            
+            // 4. Gambar Orang (Ikut memendek vertikal)
+            drawPerson(ctx, 0, 0, '#ff00aa');
+            
+            ctx.restore();
+            // ================================
+
+            // Efek Kecepatan (Overlay)
+            if (rocketSpeed > 0.5) {
+                ctx.save();
+                ctx.globalAlpha = 0.05 + (rocketSpeed * 0.1);
+                ctx.fillStyle = '#ccffff'; // Sedikit glow biru
+                ctx.fillRect(0,0,width,height);
+                ctx.restore();
+            }
+
+            // Jam Roket (Tidak ikut gepeng)
+            drawAnalogClock(ctx, width - 50, 50, 35, rocketTime, "Jam Roket");
+        }
+        
+        // Fungsi Gambar Bintang (Efek Parallax Vertikal)
+        function drawStars(ctx, width, height, moving) {
+            if (!ctx.stars) {
+                ctx.stars = [];
+                for (let i = 0; i < 60; i++) {
+                    ctx.stars.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        size: Math.random() * 2 + 0.5,
+                        speed: Math.random() * 0.5 + 0.2
+                    });
+                }
+            }
+            
+            ctx.fillStyle = 'white';
+            ctx.stars.forEach(star => {
+                // Jika roket bergerak ke atas, bintang bergerak ke bawah (+Y)
+                if (moving && simulationRunning && rocketSpeed > 0) {
+                    star.y += star.speed + (rocketSpeed * 20); 
+                    if (star.y > height) {
+                        star.y = 0;
+                        star.x = Math.random() * width;
+                    }
+                }
+
+                // Efek "Streak" saat kecepatan tinggi (garis vertikal)
+                if (moving && rocketSpeed > 0.6) {
+                    ctx.fillRect(star.x, star.y, star.size, star.size + (rocketSpeed * 30));
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            });
+        }
+        
+        // Fungsi Gambar Roket (Desain Vertikal)
+        function drawUpwardRocketBody(ctx, x, y) {
+            // y adalah titik tengah vertikal body
+            
+            // Body Utama (Tabung Vertikal)
+            ctx.fillStyle = '#dddddd';
+            ctx.beginPath();
+            // Kiri Bawah ke Kanan Bawah
+            ctx.moveTo(x - 20, y + 40); 
+            ctx.lineTo(x + 20, y + 40);
+            // Kanan Atas (sebelum moncong)
+            ctx.lineTo(x + 20, y - 40);
+            // Moncong (Segitiga lengkung di atas)
+            ctx.quadraticCurveTo(x, y - 80, x - 20, y - 40);
+            ctx.closePath();
+            ctx.fill();
+            
+            // Jendela (Bulat di tengah-atas)
+            ctx.fillStyle = '#00ccff';
+            ctx.beginPath();
+            ctx.arc(x, y - 20, 12, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Sirip Kiri
+            ctx.fillStyle = '#ff4444';
+            ctx.beginPath();
+            ctx.moveTo(x - 20, y + 20);
+            ctx.lineTo(x - 45, y + 50); 
+            ctx.lineTo(x - 20, y + 40);
+            ctx.fill();
+            
+            // Sirip Kanan
+            ctx.beginPath();
+            ctx.moveTo(x + 20, y + 20);
+            ctx.lineTo(x + 45, y + 50); 
+            ctx.lineTo(x + 20, y + 40);
+            ctx.fill();
+
+            // Api Pendorong (Di Bawah)
+            if (simulationRunning && rocketSpeed > 0) {
+                // Warna api berdasarkan kecepatan
+                const gradient = ctx.createLinearGradient(0, y + 40, 0, y + 100);
+                gradient.addColorStop(0, '#ffff00');
+                gradient.addColorStop(1, '#ff0000');
+                
+                ctx.fillStyle = gradient;
+                ctx.beginPath();
+                ctx.moveTo(x - 15, y + 40);
+                ctx.lineTo(x + 15, y + 40);
+                // Ujung api bergetar random
+                ctx.lineTo(x, y + 80 + (rocketSpeed * 50) + Math.random()*10); 
+                ctx.fill();
+            }
+        }
+        
+        function drawPerson(ctx, x, y, color) {
+            // Stickman sederhana
+            ctx.fillStyle = '#FFD700'; // Kepala
+            ctx.beginPath();
+            ctx.arc(x, y - 15, 8, 0, Math.PI * 2);
+            ctx.fill();
+            
+            ctx.fillStyle = color; // Baju
+            ctx.fillRect(x - 8, y - 8, 16, 20);
+            
+            // Kaki (biar keliatan berdiri)
+            ctx.fillRect(x - 8, y + 12, 6, 15);
+            ctx.fillRect(x + 2, y + 12, 6, 15);
+        }
+        
+        // ==================== LOGIC LOOP ====================
+        function updateSimulation() {
+            if (!simulationRunning) return;
+            
+            const deltaTime = 1/60; 
+            const timeMultiplier = 5; 
+            const lorentzFactor = calculateLorentzFactor(rocketSpeed);
+            
+            earthTime += deltaTime * timeMultiplier;
+            rocketTime += (deltaTime * timeMultiplier) / lorentzFactor;
+            
+            updateDisplays();
+            drawEarthScene();
+            drawRocketScene();
+        }
+        
+        function updateDisplays() {
+            // Waktu & Umur
+            document.getElementById('earthTimeText').textContent = formatTime(earthTime);
+            document.getElementById('rocketTimeText').textContent = formatTime(rocketTime);
+            
+            const displayAgeEarth = startTime + (earthTime / 60); 
+            const displayAgeRocket = startTime + (rocketTime / 60);
+            document.getElementById('earthAgeDisplay').textContent = displayAgeEarth.toFixed(2) + ' thn';
+            document.getElementById('rocketAgeDisplay').textContent = displayAgeRocket.toFixed(2) + ' thn';
+            document.getElementById('ageDifference').textContent = (displayAgeEarth - displayAgeRocket).toFixed(2) + ' tahun';
+            
+            // Fisika
+            const lorentzFactor = calculateLorentzFactor(rocketSpeed);
+            document.getElementById('lorentzFactor').textContent = lorentzFactor.toFixed(2);
+            document.getElementById('speedValue').textContent = rocketSpeed.toFixed(2);
+            document.getElementById('rocketSpeedHUD').textContent = rocketSpeed.toFixed(2) + 'c';
+            
+            const contraction = (1 - 1/lorentzFactor) * 100;
+            document.getElementById('lengthContractionHUD').textContent = contraction.toFixed(1) + '%';
+            
+            // Status
+            const statusEl = document.getElementById('rocketStatus');
+            if (rocketSpeed > 0) {
+                statusEl.textContent = 'NAIK';
+                statusEl.style.color = '#00ffaa';
+            } else {
+                statusEl.textContent = 'DIAM';
+                statusEl.style.color = '#888888';
+            }
+        }
+        
+        function gameLoop() {
+            updateSimulation();
+            animationFrameId = requestAnimationFrame(gameLoop);
+        }
+        
+        // ==================== EVENTS ====================
+        document.getElementById('speedSlider').addEventListener('input', function() {
+            rocketSpeed = this.value / 100;
+            if(!simulationRunning) {
+                updateDisplays();
+                drawRocketScene();
+            }
+        });
+        
+        document.getElementById('startBtn').addEventListener('click', function() {
+            simulationRunning = !simulationRunning;
+            if (simulationRunning) {
+                this.textContent = '⏸️ JEDA';
+                this.style.background = 'linear-gradient(45deg, #ffaa00, #ff5500)';
+                gameLoop();
+            } else {
+                this.textContent = '▶️ LANJUT';
+                this.style.background = 'linear-gradient(45deg, #00ffaa, #00aaff)';
+                if (animationFrameId) cancelAnimationFrame(animationFrameId);
+            }
+        });
+        
+        document.getElementById('resetBtn').addEventListener('click', function() {
+            simulationRunning = false;
+            rocketSpeed = 0;
+            earthTime = 0;
+            rocketTime = 0;
+            rocketYPosition = 500; // Reset posisi ke bawah
+            
+            document.getElementById('speedSlider').value = 0;
+            document.getElementById('startBtn').textContent = '▶️ MULAI';
+            document.getElementById('startBtn').style.background = 'linear-gradient(45deg, #00ffaa, #00aaff)';
+            
+            updateDisplays();
+            drawEarthScene();
+            drawRocketScene();
+            if (animationFrameId) cancelAnimationFrame(animationFrameId);
+        });
+        
+        // Init
+        function init() {
+            resizeCanvases();
+            rocketYPosition = rocketCanvas.height * 0.7; // Posisi awal
+            drawEarthScene();
+            drawRocketScene();
+        }
+        
+        init();
+        window.addEventListener('resize', init);
+
+	// ==================== DRAW BUMI (UPDATE: DENGAN MONITOR PERBANDINGAN) ====================
+        function drawEarthScene() {
+            const ctx = earthCtx;
+            const width = earthCanvas.width;
+            const height = earthCanvas.height;
+            const lorentzFactor = calculateLorentzFactor(rocketSpeed); // Perlu hitung ini untuk monitor Bumi
+            
+            ctx.fillStyle = '#001122';
+            ctx.fillRect(0, 0, width, height);
+            drawStars(ctx, width, height, false);
+            
+            const centerX = width / 2;
+            const centerY = height / 2;
+            const earthRadius = Math.min(width, height) * 0.25;
+            
+            // Gambar Bumi
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, earthRadius, 0, Math.PI * 2);
+            ctx.fillStyle = '#1a5fb4';
+            ctx.fill();
+            
+            // Benua
+            ctx.fillStyle = '#26a269';
+            ctx.beginPath();
+            ctx.arc(centerX - earthRadius * 0.3, centerY - earthRadius * 0.2, earthRadius * 0.25, 0, Math.PI * 2);
+            ctx.fill();
+            
+            drawPerson(ctx, centerX, centerY - earthRadius - 40, '#00aaff');
+
+            // Jam di pojok kanan atas
+            drawAnalogClock(ctx, width - 60, 50, 35, earthTime, "Jam Bumi");
+
+            // === MONITOR LAB BUMI (BARU) ===
+            // Menampilkan perbandingan ukuran fisik roket
+            drawEarthLabMonitor(ctx, width - 60, 140, lorentzFactor);
+        }
+
+        // Fungsi Baru: Monitor Laboratorium di Bumi
+        function drawEarthLabMonitor(ctx, x, y, lorentzFactor) {
+            const maxHeight = 80; // Tinggi maksimal ikon roket di monitor
+            const currentHeight = maxHeight / lorentzFactor; 
+            
+            ctx.textAlign = 'center';
+
+            // Judul Monitor
+            ctx.fillStyle = '#00aaff'; // Warna biru sains
+            ctx.font = 'bold 11px Arial';
+            ctx.fillText("DATA TELESKOP", x, y - 20);
+
+            // --- 1. ROKET ASLI (REFERENSI) ---
+            // "Ini lho ukuran roket kalau lagi parkir di Bumi"
+            
+            // Gambar ikon roket statis (full size)
+            // Geser sedikit ke kiri (x - 25)
+            drawSimpleRocketIcon(ctx, x - 25, y + maxHeight/2, maxHeight, '#888888'); 
+            
+            ctx.fillStyle = '#aaaaaa';
+            ctx.font = '9px Arial';
+            ctx.fillText("100 cm", x - 25, y + maxHeight + 15);
+            ctx.fillText("(Asli)", x - 25, y + maxHeight + 25);
+
+            // --- 2. ROKET BERGERAK (OBSERVASI) ---
+            // "Ini ukuran roket Andi yang kita lihat sekarang"
+            
+            // Geser sedikit ke kanan (x + 25)
+            // Warnanya berubah jadi merah kalau makin pendek
+            let rocketColor = '#00ffaa';
+            if (currentHeight < maxHeight * 0.5) rocketColor = '#ff3333';
+            else if (currentHeight < maxHeight * 0.8) rocketColor = '#ffaa00';
+
+            // Kita gambar ikon roket yang tingginya berubah (currentHeight)
+            // Posisi Y harus disesuaikan supaya rata bawah
+            const yOffset = (maxHeight - currentHeight) / 2; // Biar center vertikal atau rata bawah?
+            // Mari kita buat rata bawah agar perbandingannya enak dilihat
+            const groundY = y + maxHeight; 
+            const drawY = groundY - (currentHeight / 2); // Karena fungsi gambar roket pake center Y
+            
+            drawSimpleRocketIcon(ctx, x + 25, drawY, currentHeight, rocketColor);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 10px Arial';
+            const cmValue = (100 / lorentzFactor).toFixed(1);
+            ctx.fillText(cmValue + " cm", x + 25, y + maxHeight + 15);
+            ctx.fillText("(Terlihat)", x + 25, y + maxHeight + 25);
+
+            // Garis pembatas antar roket
+            ctx.strokeStyle = '#334455';
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x, y + maxHeight + 30);
+            ctx.stroke();
+        }
+
+        // Fungsi Helper: Menggambar Ikon Roket Sederhana (Simbolis)
+        function drawSimpleRocketIcon(ctx, x, y, h, color) {
+            const w = h * 0.4; // Lebar proporsional terhadap tinggi
+            
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            // Body kotak
+            ctx.rect(x - w/4, y - h/4, w/2, h/2);
+            // Moncong segitiga/lengkung
+            ctx.moveTo(x - w/4, y - h/4);
+            ctx.quadraticCurveTo(x, y - h/2, x + w/4, y - h/4);
+            // Sirip
+            ctx.moveTo(x - w/4, y + h/4 - h*0.1);
+            ctx.lineTo(x - w/2, y + h/2);
+            ctx.lineTo(x - w/4, y + h/4);
+            
+            ctx.moveTo(x + w/4, y + h/4 - h*0.1);
+            ctx.lineTo(x + w/2, y + h/2);
+            ctx.lineTo(x + w/4, y + h/4);
+            
+            ctx.fill();
+            ctx.closePath();
+        }
+    </script>
+</body>
+</html>

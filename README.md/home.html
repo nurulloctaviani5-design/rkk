@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relativitas Khusus</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="quiz.css">
+    <link rel="stylesheet" href="game.css">
+</head>
+<body>
+    <nav>
+        <div class="wrapper">
+            <div class="logo"><a href=''>Relativitas Khusus</a></div>
+            <div class="menu">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#sejarah">Sejarah</a></li>
+                    <li><a href="#teori dasar">Teori Dasar</a></li>
+                    <li><a href="#fenomena relativistik">Fenomena Relativistik</a></li>
+                    <li><a href="#simulasi">Simulasi</a></li>
+                    <li><a href="#game">Game</a></li>
+                    <li><a href="#quiz-section">Quiz</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="wrapper">
+        <!-- untuk home -->
+        <section id="home">
+            <img src="images\roked.png" alt="Ilustrasi roket relativitas" width="500" height="480"/>
+            <div class="kolom">
+                <p class="deskripsi">Ruang dan Waktu Bersifat Relatif</p>
+                <h2>Mari Mengenal Relativitas Khusus</h2>
+                <p>Melalui website ini, Anda akan diajak memahami konsep relativitas khusus secara bertahap, mulai dari latar belakang sejarah, teori dasar, hingga penerapannya dalam fenomena alam dan teknologi modern.</p>
+                <button onclick="openModalHome()">Pelajari Lebih Lanjut</button>
+            </div>
+        </section>
+
+        <div id="modalHome" class="modal">
+         <div class="modal-content">
+    <span class="close" onclick="closeModalHome()">&times;</span>
+
+    <h3>Penjelasan Penggunaan Web Ini</h3>
+    <p>Relativitas Khusus adalah teori fisika modern yang menjelaskan hubungan antara ruang dan waktu pada benda yang bergerak dengan kecepatan sangat tinggi, terutama mendekati kecepatan cahaya.</p>
+    <p>Dalam website ini, pembahasan Relativitas Khusus disusun secara bertahap dan sistematis agar mudah dipahami, mulai dari latar belakang sejarah hingga konsep teori dan penerapannya.</p>
+    <p>Struktur pembelajaran dalam website ini meliputi:</p>
+    <p>- Sejarah: Latar belakang munculnya relativitas khusus dan peran Albert Einstein</p>
+    <p>- Teori Dasar: Postulat relativitas khusus dan konsep utama</p>
+    <p>- Fenomena Relativistik: Contoh kejadian nyata akibat relativitas</p>
+    <p>- Simulasi: Visualisasi konsep untuk membantu pemahaman</p>
+    <p>- Game: Permainan yang dibuat versi tebak kata yang berguna untuk membantu pemahaman</p>
+    <p>- Quiz: Sarana evaluasi untuk mengukur pemahaman pengguna terhadap materi yang telah dipelajari. </p>
+    <p>Dengan demikian, diharapkan pengguna dapat memahami Relativitas Khusus secara menyeluruh, baik dari sisi konsep maupun aplikasinya.</p>
+         </div>
+        </div>
+
+        <!-- untuk sejarah-->
+        <section id="sejarah">
+            <div class="kolom">
+                <p class="deskripsi">Mari Cari Tahu Sejarah</p>
+                <h2>Relativitas Khusus</h2>
+                <p>Relativitas Khusus diperkenalkan oleh Albert Einstein pada tahun 1905 sebagai respons terhadap kegagalan fisika klasik dalam menjelaskan sifat cahaya dan gerak pada kecepatan tinggi.</p>
+                <p>Gagasan ini mengubah pemahaman manusia tentang ruang dan waktu yang tidak lagi bersifat mutlak, dan menjadi salah satu fondasi utama fisika modern.</p>
+                <button onclick="openModalSejarah()">Pelajari Lebih Lanjut</button>
+            </div>
+            <img src="images\enstein.jpg" alt="Ilustrasi ensten" width="430"/>
+        </section>
+
+        <!-- MODAL / POPUP -->
+        <div id="modalSejarah" class="modal">
+        <div class="modal-content">
+    <span class="close" onclick="closeModalSejarah()">&times;</span>
+
+    <h3>Sejarah Relativitas Khusus</h3>
+    <p>*Pandangan Fisika Sebelum Relativitas</p>
+    <p>
+Sebelum abad ke-20, fisika didominasi oleh mekanika Newton. Ruang dan waktu dianggap mutlak, artinya sama bagi semua pengamat, tidak peduli apakah mereka diam atau bergerak. Gerak benda dan penjumlahan kecepatan mengikuti aturan sederhana yang sudah berhasil menjelaskan hampir semua fenomena mekanik.
+Namun, pada pertengahan abad ke-19, James Clerk Maxwell menemukan teori elektromagnetik yang menunjukkan bahwa cahaya adalah gelombang elektromagnetik dengan kecepatan tertentu di ruang hampa. Hal ini menimbulkan pertanyaan besar: jika kecepatan cahaya tetap, terhadap apa cahaya merambat?
+    </p>
+
+    <p>*Hipotesis Eter</p>
+    <p>
+Untuk menjawab pertanyaan tersebut, para fisikawan mengusulkan adanya medium tak kasatmata yang disebut eter luminiferous. Eter dianggap mengisi seluruh ruang dan menjadi acuan mutlak perambatan cahaya. Jika Bumi bergerak melalui eter, seharusnya kecepatan cahaya yang diukur akan berbeda tergantung arah gerak Bumi.
+    </p>
+
+    <P>*Eksperimen Michelson–Morley</P>
+    <p>
+Pada tahun 1887, Albert A. Michelson dan Edward W. Morley melakukan eksperimen untuk mendeteksi keberadaan eter. Mereka berusaha mengukur perbedaan kecepatan cahaya akibat gerak Bumi melalui eter.
+Hasil eksperimen ini mengejutkan, karena tidak ditemukan perbedaan kecepatan cahaya sama sekali. Eksperimen ini gagal membuktikan adanya eter dan menimbulkan krisis besar dalam fisika klasik.
+    </p>
+
+    <p>*Upaya Penjelasan Sebelum Einstein</p>
+    <p>
+        Untuk menyelamatkan konsep eter, beberapa fisikawan mengajukan penjelasan tambahan. Hendrik Lorentz dan George FitzGerald mengusulkan bahwa benda yang bergerak akan mengalami penyusutan panjang. Meskipun secara matematis berhasil menjelaskan hasil eksperimen, penjelasan ini masih bersifat “tambahan” dan tidak menyelesaikan masalah secara mendasar.
+    </p>
+
+    <p>*Terobosan Albert Einstein (1905)</p>
+    <p>Pada tahun 1905, Albert Einstein menerbitkan makalah yang mengubah pandangan tentang ruang dan waktu secara radikal. Einstein meninggalkan konsep eter dan berangkat dari dua prinsip sederhana: hukum-hukum fisika berlaku sama bagi semua pengamat yang bergerak lurus beraturan, dan kecepatan cahaya adalah sama untuk semua pengamat.
+Pendekatan ini sangat berbeda karena Einstein tidak mencoba menyesuaikan hasil eksperimen dengan teori lama, tetapi justru mengubah cara manusia memandang ruang dan waktu.
+    </p>
+
+<p>*Konsekuensi Pemikiran Relativitas Khusus</p>
+<p>Dari gagasan Einstein muncul kesimpulan bahwa:</p>
+<p>- Waktu tidak bersifat mutlak</p>
+<p>- Panjang dan waktu bergantung pada keadaan gerak pengamat</p>
+<p>- Keserempakan peristiwa bersifat relatif</p>
+<p>Ide-ide ini awalnya sulit diterima, tetapi secara konsisten menjelaskan berbagai fenomena yang tidak bisa dijelaskan oleh fisika klasik.</p>
+
+<p>*Penerimaan dan Perkembangan</p>
+<p>Awalnya, Relativitas Khusus mendapat banyak perdebatan. Namun, berbagai eksperimen selanjutnya mendukung teori ini. Pada tahun 1908, Hermann Minkowski memperkenalkan konsep ruang-waktu empat dimensi yang semakin memperkuat fondasi teori relativitas.
+Relativitas Khusus kemudian menjadi dasar bagi perkembangan fisika modern, termasuk fisika partikel dan relativitas umum.</p>
+
+<p>*Dampak dalam Ilmu Pengetahuan dan Teknologi</p>
+<p>Relativitas Khusus bukan hanya teori abstrak. Konsepnya sangat penting dalam teknologi modern, seperti:</p>
+<p>- Akselerator partikel</p>
+<p>- Teknologi nuklir</p>
+<p>- Sistem navigasi satelit (GPS)</p>
+<p>Dapat disimpulkan bahwa Relativitas Khusus lahir dari kegagalan fisika klasik menjelaskan sifat cahaya dan gerak pada kecepatan tinggi. Melalui pemikiran revolusioner Albert Einstein, konsep ruang dan waktu yang mutlak digantikan oleh konsep yang relatif terhadap pengamat. Teori ini menjadi salah satu tonggak terpenting dalam sejarah fisika modern.</p>
+        </div>
+        </div>
+
+        <!-- untuk teori dasar-->
+        <section id="teori dasar">
+            <img src="images\orng.png" width="330" height="450"/>
+            <div class="kolom">
+                <p class="deskripsi">Kenali Lebih Dekat Tentang</p>
+                <h2>Relativitas Khusus</h2>
+                <p>Relativitas Khusus adalah teori fisika yang dikemukakan oleh Albert Einstein pada tahun 1905 yang menjelaskan hubungan antara ruang dan waktu pada benda yang bergerak dengan kecepatan sangat tinggi, mendekati kecepatan cahaya.</p>
+                <p>Relativitas khusus menunjukkan bahwa ruang dan waktu tidak bersifat mutlak, melainkan bergantung pada kecepatan pengamat.</p>
+                <button onclick="openModalTeori()">Pelajari Lebih Lanjut</button>
+            </div>
+        </section>
+
+        <div id="modalTeori" class="modal">
+         <div class="modal-content">
+    <span class="close" onclick="closeModalTeori()">&times;</span>
+
+    <h3>Teori Dasar</h3>
+    <p>Relativitas Khusus adalah teori yang menjelaskan hubungan ruang dan waktu pada kerangka acuan inersial (bergerak lurus beraturan) dan diperkenalkan oleh Albert Einstein pada tahun 1905. Teori ini didasarkan pada dua postulat utama dan menghasilkan perubahan mendasar dalam pemahaman tentang ruang, waktu, massa, dan energi.</p>
+    <p>Relativitas Khusus adalah teori fisika yang membahas bagaimana ruang dan waktu bergantung pada keadaan gerak pengamat. Teori ini berlaku untuk pengamat yang bergerak lurus beraturan dan diperkenalkan oleh Albert Einstein pada tahun 1905. Relativitas Khusus lahir karena fisika klasik tidak mampu menjelaskan perilaku cahaya dan fenomena pada kecepatan sangat tinggi.</p>
+    <p>Relativitas Khusus adalah teori fisika yang membahas bagaimana ruang dan waktu bergantung pada keadaan gerak pengamat. Teori ini berlaku untuk pengamat yang bergerak lurus beraturan dan diperkenalkan oleh Albert Einstein pada tahun 1905. Relativitas Khusus lahir karena fisika klasik tidak mampu menjelaskan perilaku cahaya dan fenomena pada kecepatan sangat tinggi.</p>
+    <p>Relativitas Khusus juga menyatakan bahwa kecepatan cahaya di ruang hampa selalu sama bagi semua pengamat, tanpa dipengaruhi oleh gerak sumber cahaya maupun pengamat. Konsekuensinya sangat mendalam, karena untuk mempertahankan kecepatan cahaya tetap, alam harus “menyesuaikan” pengukuran ruang dan waktu. Akibatnya, waktu dapat berjalan berbeda bagi pengamat yang bergerak relatif satu sama lain, dan panjang suatu benda dapat bergantung pada keadaan geraknya.</p>
+    <p>Selain itu, Relativitas Khusus memperkenalkan gagasan bahwa keserempakan bukanlah konsep mutlak. Dua peristiwa yang tampak terjadi bersamaan bagi satu pengamat bisa terjadi pada waktu yang berbeda bagi pengamat lain yang bergerak relatif. Hal ini menunjukkan bahwa waktu tidak bersifat universal, melainkan terkait dengan kerangka acuan pengamat.</p>
+    <p>Teori ini juga menetapkan bahwa kecepatan cahaya merupakan batas maksimum kecepatan di alam semesta. Tidak ada benda bermassa yang dapat dipercepat hingga menyamai atau melampaui kecepatan cahaya. Semakin mendekati kecepatan tersebut, semakin besar energi yang diperlukan untuk mempercepat benda.</p>
+    <p>Relativitas Khusus menunjukkan hubungan mendalam antara massa dan energi, yang berarti bahwa massa dapat dipandang sebagai bentuk energi. Konsep ini menjadi dasar bagi pemahaman proses energi dalam fisika nuklir dan partikel. Karena itulah, Relativitas Khusus tidak hanya penting secara teoritis, tetapi juga sangat relevan dalam teknologi modern seperti akselerator partikel dan sistem navigasi satelit.</p>
+    <p>Relativitas Khusus menunjukkan bahwa ruang dan waktu tidak bersifat mutlak, melainkan bergantung pada keadaan gerak pengamat. Dari prinsip ini muncul beberapa peristiwa atau efek fisika yang hanya tampak jelas pada kecepatan sangat tinggi, mendekati kecepatan cahaya.</p>
+    <p>1. Dilatasi Waktu</p>
+    <p>Dilatasi waktu adalah peristiwa di mana waktu berjalan lebih lambat bagi benda atau pengamat yang bergerak relatif terhadap pengamat lain. Artinya, sebuah jam yang bergerak akan berdetak lebih lambat jika dibandingkan dengan jam yang diam. Efek ini bukan ilusi atau kesalahan alat ukur, melainkan konsekuensi langsung dari sifat waktu itu sendiri.</p>
+    <p>Contoh nyata dilatasi waktu dapat ditemukan pada partikel-partikel kosmik yang bergerak sangat cepat di atmosfer Bumi. Meskipun umur alaminya sangat singkat, partikel tersebut dapat bertahan lebih lama karena bergerak dengan kecepatan tinggi. Dalam kehidupan modern, efek ini juga harus diperhitungkan pada jam atom di satelit GPS agar sistem navigasi tetap akurat.</p>
+    <p>2. Kontraksi Panjang</p>
+    <p>Kontraksi panjang adalah peristiwa di mana panjang suatu benda menjadi lebih pendek ketika benda tersebut bergerak relatif terhadap pengamat. Penyusutan ini hanya terjadi pada arah gerak benda dan tidak memengaruhi dimensi yang tegak lurus terhadap arah gerak.</p>
+    <p>Bagi pengamat yang bergerak bersama benda tersebut, panjang benda tetap normal. Namun, bagi pengamat yang melihat benda itu bergerak sangat cepat, panjangnya tampak lebih pendek. Peristiwa ini menunjukkan bahwa panjang bukanlah sifat mutlak suatu benda, tetapi bergantung pada kerangka acuan pengamat.</p>
+    <p>3. Relativitas Keserempakan</p>
+    <p>Relativitas keserempakan menyatakan bahwa dua peristiwa yang terjadi bersamaan dalam satu kerangka acuan belum tentu bersamaan dalam kerangka acuan lain. Hal ini terjadi karena pengamat yang bergerak relatif akan menerima informasi (cahaya) dari peristiwa-peristiwa tersebut dengan cara yang berbeda.</p>
+    <p>Konsep ini sangat bertentangan dengan intuisi sehari-hari, tetapi merupakan salah satu inti terpenting Relativitas Khusus. Keserempakan tidak bersifat universal, melainkan bergantung pada keadaan gerak pengamat.</p>
+    <p>4. Penjumlahan Kecepatan Relativistik</p>
+    <p>Dalam Relativitas Khusus, kecepatan tidak dapat dijumlahkan secara sederhana seperti dalam fisika klasik. Jika sebuah benda sudah bergerak sangat cepat, menambahkan kecepatan lain tidak akan membuatnya melampaui kecepatan cahaya. Hal ini memastikan bahwa kecepatan cahaya tetap menjadi batas maksimum kecepatan di alam semesta.</p>
+    <p>5. Kesetaraan Massa dan Energi</p>
+    <p>Relativitas Khusus menunjukkan bahwa massa dan energi saling berkaitan. Massa dapat dianggap sebagai bentuk energi yang tersimpan. Karena itu, perubahan energi dalam suatu sistem dapat memengaruhi massanya. Prinsip ini menjelaskan mengapa reaksi nuklir dapat menghasilkan energi yang sangat besar.</p>
+    <p>6. Batas Kecepatan Cahaya</p>
+    <p>Tidak ada benda bermassa yang dapat bergerak menyamai atau melampaui kecepatan cahaya. Semakin mendekati kecepatan tersebut, semakin besar energi yang diperlukan untuk mempercepat benda. Batas ini bukan keterbatasan teknologi, melainkan hukum dasar alam.</p>
+    <p>Maka dapat disimpulkan bahwa, Peristiwa-peristiwa seperti dilatasi waktu, kontraksi panjang, dan relativitas keserempakan menunjukkan bahwa ruang dan waktu bersifat relatif. Efek-efek ini mungkin tidak terasa dalam kehidupan sehari-hari, tetapi menjadi sangat penting pada kecepatan tinggi dan merupakan bukti kuat kebenaran Relativitas Khusus.</p>
+    
+        </div>
+        </div>
+
+
+        <!--untuk fenomena relativistik-->
+        <section id="fenomena relativistik">
+            <div class="kolom">
+                <p class="deskripsi">Berikut Contoh Fenomena</p>
+                <h2>Dilatasi Waktu</h2>
+                <p>adalah peristiwa melambatnya laju waktu yang dialami oleh suatu benda atau pengamat yang bergerak sangat cepat atau berada dalam kondisi tertentu, jika dibandingkan dengan pengamat lain yang diam relatif.</p>
+                <a href="https://youtu.be/42D98knXoWg?si=s8RbThBXF1K3-s1F" target="_blank"class="btn-yt"> ▶ Tonton di YouTube</a>
+                <h2>Kontraksi Panjang</h2>
+                <p>adalah peristiwa memendeknya panjang suatu benda yang bergerak dengan kecepatan sangat tinggi (mendekati kecepatan cahaya) menurut pengamat yang diam terhadap benda tersebut.</p>
+                <a href="https://youtu.be/42D98knXoWg?si=s8RbThBXF1K3-s1F" target="_blank"class="btn-yt"> ▶ Tonton di YouTube</a>
+            </div>
+        </section>     
+        
+        <!-- untuk simulasi -->
+<section id="simulasi">
+  <div class="kolom">
+    <p class="deskripsi">Simulasi</p>
+    <h2>Ini Bisa Kamu Simulasikan Loh</h2>
+    <p>klik tombol di bawah ini</p>
+    <a href="simulasi.html" class="btn">Mulai Simulasi</a>
+  </div>
+  <img src="images\simulasi.png" alt="Ilustrasi roket relativitas" width="500" height="480"/>
+</section>
+
+<!-- untuk game -->
+<section id="game">
+    <img src="images\konsol.png" alt="Ilustrasi stik" width="400" height="380"/>
+  <div class="kolom">
+    <p class="deskripsi">Disini Ada Permainan Seru Loh</p>
+    <h2>Kalo Kamu Jago Coba Mainkan</h2>
+    <p>klik tombol di bawah ini</p>
+    <a href="tebak.html" class="btn">Mulai Permainan</a>
+  </div>
+</section>  
+    </div>
+
+        <!--untuk quiz-->
+    <div class="wrapper-full">
+    <section id="quiz-section"> 
+        <div class="quiz-container">
+            <div id="welcome-screen">
+                <div class="welcome-text">
+                    <h2>Selamat Datang!</h2>
+                    <p>Anda akan mengerjakan 20 soal mengenai Relativitas Khusus.</p>
+                    <p>Uji sejauh mana pemahaman Anda tentang ruang, waktu, dan energi.</p>
+                </div>
+                <button id="startBtn" onclick="startQuiz()">Mulai Quiz</button>
+            </div>
+
+            <div id="quiz-content" style="display: none;">
+                <div class="progress" id="progress">Soal 1 dari 20</div>
+                <div id="quiz"></div>
+                <div id="result"></div>
+                <button id="restartBtn" onclick="restartQuiz()" style="display:none;">Ulangi Kuis</button>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script src="script.js"></script>
+
+    <!--untuk copyright-->
+    <div id="copyright">
+        <div class="wrapper">
+            &copy; 2026. <b>Relativitas Khusus</b> All Right Reserved
+        </div>
+    </div>
+
+    <!--untuk exit-->
+<button class="btn-exit" onclick="bukaConfirm()">
+  ✖
+</button>
+
+<div id="confirmBox" class="confirm-box">
+  <div class="confirm-content">
+    <p>Apakah Anda yakin akan keluar dari laman ini?</p>
+    <div class="confirm-btn">
+      <button onclick="tetapDisini()">Tidak</button>
+      <button onclick="keluarWeb()">Iya</button>
+    </div>
+  </div>
+</div>
+
+<!--untuk kontak-->
+<div id="kontak">
+    <div class="wrapper">
+        <div class="footer">
+            <div class="footer-section">
+            <h3>Relativitas Khusus</h3>
+            <p>Teori yang dirumuskan oleh Albert Einstein pada tahun 1905.</p>
+            </div>
+            <div class="footer-section">
+            <h3>Pengembang</h3>
+            <p>Amanda</p>
+            <p>Alfaris</p>
+            <p>Nurul</p>
+            <p>Syam</p>
+            </div>
+            <div class="footer-section">
+            <h3>Kontak</h3>
+            <p>089696420232</p>
+            <p>0881022330600</p>
+            <p>085894836025</p>
+            <p>083821284183</p>
+            </div>
+            <div class="footer-section">
+            <h3>Email</h3>
+            <p>amandasyahira@upi.edu</p>
+            <p>mhmdalfaris@upi.edu</p>
+            <p>nuruloctav@upi.edu</p>
+            <p>syamx2sanjaya@upi.edu</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--untuk javascript-->
+<script>
+    
+    function openModalSejarah() {
+    document.getElementById("modalSejarah").style.display = "block";
+  }
+
+  function closeModalSejarah() {
+    document.getElementById("modalSejarah").style.display = "none";
+  }
+
+  function openModalTeori() {
+  document.getElementById("modalTeori").style.display = "block";
+}
+
+function closeModalTeori() {
+  document.getElementById("modalTeori").style.display = "none";
+}
+
+function openModalHome() {
+  document.getElementById("modalHome").style.display = "block";
+}
+
+function closeModalHome() {
+  document.getElementById("modalHome").style.display = "none";
+}
+
+function bukaConfirm() {
+  document.getElementById("confirmBox").style.display = "block";
+}
+
+function tetapDisini() {
+  document.getElementById("confirmBox").style.display = "none";
+}
+
+function keluarWeb() {
+  window.location.href = "index.html"; // keluar / kembali ke home
+}
+
+
+
+const quizData = [
+    {
+        question: "Siapa ilmuwan yang merumuskan Teori Relativitas Khusus pada tahun 1905?",
+        options: ["Isaac Newton", "Albert Einstein", "Max Planck", "Niels Bohr"],
+        answer: "Albert Einstein"
+    },
+    {
+        question: "Postulat pertama relativitas khusus menyatakan bahwa hukum fisika adalah sama dalam semua...",
+        options: ["Kerangka acuan dipercepat", "Kerangka acuan inersial", "Ruang hampa", "Planet"],
+        answer: "Kerangka acuan inersial"
+    },
+    {
+        question: "Berapakah nilai kecepatan cahaya dalam ruang hampa (c)?",
+        options: ["3 x 10^8 m/s", "3 x 10^6 m/s", "150.000 km/s", "Tak terhingga"],
+        answer: "3 x 10^8 m/s"
+    },
+    {
+        question: "Apa yang terjadi pada waktu bagi pengamat yang bergerak dengan kecepatan mendekati cahaya?",
+        options: ["Waktu berjalan lebih cepat", "Waktu berjalan lebih lambat", "Waktu berhenti", "Waktu tidak berubah"],
+        answer: "Waktu berjalan lebih lambat"
+    },
+    {
+        question: "Fenomena pemendekan panjang benda saat bergerak dengan kecepatan sangat tinggi disebut...",
+        options: ["Dilatasi Waktu", "Efek Doppler", "Kontraksi Panjang", "Relativitas Massa"],
+        answer: "Kontraksi Panjang"
+    },
+    {
+        question: "Dalam persamaan E = mc², simbol 'c' melambangkan apa?",
+        options: ["Konstanta gravitasi", "Kecepatan cahaya", "Muatan elektron", "Cepat rambat bunyi"],
+        answer: "Kecepatan cahaya"
+    },
+    {
+        question: "Menurut relativitas, massa sebuah benda yang bergerak mendekati kecepatan cahaya akan...",
+        options: ["Berkurang", "Tetap", "Bertambah", "Menjadi nol"],
+        answer: "Bertambah"
+    },
+    {
+        question: "Percobaan terkenal yang membuktikan tidak adanya 'Eter' sebagai medium rambat cahaya adalah...",
+        options: ["Percobaan Rutherford", "Percobaan Michelson-Morley", "Percobaan Cavendish", "Percobaan Young"],
+        answer: "Percobaan Michelson-Morley"
+    },
+    {
+        question: "Postulat kedua Einstein menyatakan bahwa kecepatan cahaya adalah...",
+        options: ["Tergantung sumber cahaya", "Tergantung kecepatan pengamat", "Konstan bagi semua pengamat", "Berubah di ruang hampa"],
+        answer: "Konstan bagi semua pengamat"
+    },
+    {
+        question: "Relativitas khusus hanya berlaku untuk objek yang bergerak dengan...",
+        options: ["Kecepatan tetap (tanpa percepatan)", "Kecepatan berubah-ubah", "Kecepatan cahaya secara tepat", "Lintasan melingkar"],
+        answer: "Kecepatan tetap (tanpa percepatan)"
+    },
+    {
+        question: "Persamaan yang digunakan untuk transformasi koordinat dalam relativitas adalah...",
+        options: ["Transformasi Galilei", "Transformasi Lorentz", "Hukum Newton", "Persamaan Maxwell"],
+        answer: "Transformasi Lorentz"
+    },
+    {
+        question: "Ekuivalensi massa-energi (E = mc²) menunjukkan bahwa...",
+        options: ["Massa adalah bentuk energi yang terpusat", "Massa tidak bisa hancur", "Energi selalu berubah jadi cahaya", "Massa hanya ada jika ada cahaya"],
+        answer: "Massa adalah bentuk energi yang terpusat"
+    },
+    {
+        question: "Apa yang dimaksud dengan waktu diam (proper time)?",
+        options: ["Waktu yang diukur oleh jam di Bumi", "Waktu yang diukur oleh pengamat yang bergerak bersama peristiwa", "Waktu saat benda berhenti", "Waktu universal"],
+        answer: "Waktu yang diukur oleh pengamat yang bergerak bersama peristiwa"
+    },
+    {
+        question: "Kontraksi panjang hanya terjadi pada dimensi benda yang...",
+        options: ["Tegak lurus arah gerak", "Sejajar dengan arah gerak", "Semua sisi benda", "Bagian belakang benda saja"],
+        answer: "Sejajar dengan arah gerak"
+    },
+    {
+        question: "Dua peristiwa yang terjadi bersamaan bagi satu pengamat, belum tentu bersamaan bagi pengamat lain. Ini disebut...",
+        options: ["Relativitas simultanitas", "Paradoks kembar", "Efek relativistik", "Distorsi ruang"],
+        answer: "Relativitas simultanitas"
+    },
+    {
+        question: "Istilah untuk energi benda saat dalam keadaan diam adalah...",
+        options: ["Energi Kinetik", "Energi Potensial", "Energi Diam", "Energi Mekanik"],
+        answer: "Energi Diam"
+    },
+    {
+        question: "Mengapa sebuah benda bermassa tidak mungkin mencapai kecepatan cahaya?",
+        options: ["Karena massanya akan menjadi tak terhingga", "Karena waktu akan berhenti", "Karena tidak ada bahan bakar cukup", "Karena hukum gravitasi"],
+        answer: "Karena massanya akan menjadi tak terhingga"
+    },
+    {
+        question: "Paradoks kembar menjelaskan tentang perbedaan usia akibat fenomena...",
+        options: ["Kontraksi panjang", "Dilatasi waktu", "Kecepatan suara", "Radiasi kosmik"],
+        answer: "Dilatasi waktu"
+    },
+    {
+        question: "Berapakah faktor gamma (γ) jika kecepatan benda v = 0?",
+        options: ["0", "1", "0,5", "Tak terhingga"],
+        answer: "1"
+    },
+    {
+        question: "Relativitas Khusus menggantikan mekanika klasik Newton pada kondisi...",
+        options: ["Kecepatan sangat rendah", "Kecepatan mendekati kecepatan cahaya", "Ruang angkasa saja", "Di dalam laboratorium"],
+        answer: "Kecepatan mendekati kecepatan cahaya"
+    }
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function startQuiz() {
+    document.getElementById('welcome-screen').style.display = 'none';
+    document.getElementById('quiz-content').style.display = 'block';
+    showQuestion();
+}
+
+function showQuestion() {
+    const quizElement = document.getElementById('quiz');
+    const restartBtn = document.getElementById('restartBtn');
+    const resultElement = document.getElementById('result');
+    const progressElement = document.getElementById('progress');
+
+    if (currentQuestion >= quizData.length) {
+        progressElement.style.display = 'none';
+        quizElement.innerHTML = '';
+        let finalScore = (score / quizData.length) * 100;
+        resultElement.innerHTML = `Quiz Selesai!<br>Skor Anda: ${finalScore}<br>(Benar ${score} dari ${quizData.length} soal)`;
+        restartBtn.style.display = 'block';
+        return;
+    }
+
+    progressElement.innerText = `Soal ${currentQuestion + 1} dari ${quizData.length}`;
+    
+    const q = quizData[currentQuestion];
+    let optionsHTML = '';
+    q.options.forEach(option => {
+        // Handle quotes in options to prevent JS errors
+        const sanitizedOption = option.replace(/'/g, "\\'");
+        optionsHTML += `<li><button onclick="checkAnswer('${sanitizedOption}')">${option}</button></li>`;
+    });
+
+    quizElement.innerHTML = `
+        <div class="question">${q.question}</div>
+        <ul class="options">${optionsHTML}</ul>
+    `;
+}
+
+function checkAnswer(selected) {
+    const correct = quizData[currentQuestion].answer;
+    if (selected === correct) {
+        score++;
+    }
+    currentQuestion++;
+    showQuestion();
+}
+
+function restartQuiz() {
+    currentQuestion = 0;
+    score = 0;
+    document.getElementById('result').innerHTML = '';
+    document.getElementById('restartBtn').style.display = 'none';
+    document.getElementById('progress').style.display = 'block';
+    showQuestion();
+}
+
+</script>
+</body>
+</html>

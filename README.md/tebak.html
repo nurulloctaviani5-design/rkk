@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Speed Run: Relativitas Khusus</title>
+    <style>
+        /* ==================== STYLE DASAR ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #050510, #1a0a2a);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* ==================== SCREEN MANAGER ==================== */
+        .screen {
+            display: none;
+            width: 100%;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            position: absolute;
+            top: 0;
+            left: 0;
+            padding: 20px;
+        }
+
+        .active { display: flex; }
+
+        /* ==================== MENU UTAMA ==================== */
+        #startScreen { text-align: center; z-index: 10; }
+
+        .title-huge {
+            font-size: 3rem;
+            color: #00eaff;
+            text-shadow: 0 0 20px rgba(0, 234, 255, 0.8);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .instructions {
+            color: #aaddff;
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .play-btn {
+            background: linear-gradient(45deg, #00eaff, #0088ff);
+            color: black;
+            font-size: 1.8rem;
+            font-weight: bold;
+            padding: 15px 50px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(0, 234, 255, 0.5);
+            transition: transform 0.2s;
+            animation: pulse 2s infinite;
+        }
+
+        .play-btn:hover { transform: scale(1.1); }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+        /* ==================== GAME CARD ==================== */
+        .game-card {
+            background: rgba(20, 30, 40, 0.95);
+            border: 2px solid #00eaff;
+            border-radius: 20px;
+            padding: 30px;
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(0, 234, 255, 0.2);
+            position: relative;
+        }
+
+        .quit-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #aaa;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        .quit-btn:hover { background: #ff3333; color: white; }
+
+        /* ==================== TIMER ==================== */
+        .timer-wrapper {
+            width: 100%;
+            height: 10px;
+            background: #112233;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .timer-bar {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, #00eaff, #00ffaa);
+            transition: width 0.1s linear;
+        }
+
+        .timer-text {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #00eaff;
+            display: block;
+            margin-bottom: 5px;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* ==================== SOAL & INPUT ==================== */
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-weight: bold;
+            border-bottom: 1px solid #334455;
+            padding-bottom: 10px;
+        }
+        .score-board { color: #00ffaa; }
+        .streak-board { color: #ffaa00; }
+
+        .word-display {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px dashed #445566;
+        }
+
+        .scrambled-text {
+            font-size: 2.5rem;
+            letter-spacing: 5px;
+            color: #ffffff;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            margin-bottom: 10px;
+            word-wrap: break-word;
+        }
+
+        .hint-text { color: #aaddff; font-style: italic; font-size: 1.1rem; }
+
+        .input-area { display: flex; gap: 10px; margin-bottom: 20px; }
+
+        #userGuess {
+            flex: 1;
+            padding: 15px;
+            font-size: 1.2rem;
+            border-radius: 10px;
+            border: 2px solid #334455;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            text-align: center;
+            text-transform: uppercase;
+            outline: none;
+        }
+        #userGuess:focus { border-color: #00eaff; background: rgba(0, 234, 255, 0.1); }
+
+        #submitGuess {
+            background: linear-gradient(45deg, #00eaff, #0088ff);
+            color: black;
+            border: none;
+            padding: 0 25px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .secondary-btn {
+            background: transparent;
+            border: 1px solid #ff4444;
+            color: #ff4444;
+            padding: 8px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #gameMessage { height: 25px; font-weight: bold; margin-top: 10px; }
+        .msg-correct { color: #00ffaa; }
+        .msg-wrong { color: #ff3333; }
+        
+        /* Animation */
+        .shake-anim { animation: shake 0.3s ease-in-out; }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+    </style>
+</head>
+<body>
+
+    <div id="startScreen" class="screen active">
+        <h1 class="title-huge">RELATIVITAS<br>CHALLENGE</h1>
+        <div class="instructions">
+            <p>25 Istilah Fisika Modern.</p>
+            <p><strong>10 Detik</strong> per soal.</p>
+            <p>Susun huruf acak menjadi jawaban yang benar!</p>
+        </div>
+        <button id="playBtn" class="play-btn">▶ MULAI KUIS</button>
+    </div>
+
+    <div id="gameScreen" class="screen">
+        <div class="game-card" id="gameCard">
+            <button id="quitBtn" class="quit-btn">X</button>
+
+            <span class="timer-text" id="timerNumber">10.00</span>
+            <div class="timer-wrapper">
+                <div class="timer-bar" id="timerBar"></div>
+            </div>
+
+            <div class="game-header">
+                <div class="score-board">SKOR: <span id="scoreValue">0</span></div>
+                <div class="streak-board">STREAK: <span id="streakValue">0</span> 🔥</div>
+            </div>
+
+            <div class="word-display">
+                <p class="scrambled-text" id="scrambledWord">...</p>
+                <p class="hint-text" id="wordHint">...</p>
+            </div>
+
+            <div class="input-area">
+                <input type="text" id="userGuess" placeholder="JAWABAN..." autocomplete="off">
+                <button id="submitGuess">CEK</button>
+            </div>
+            
+            <button id="skipBtn" class="secondary-btn">PAS / LEWATI</button>
+            <p id="gameMessage"></p>
+        </div>
+    </div>
+
+    <script>
+        // ==================== DATABASE 25 SOAL RELATIVITAS ====================
+        const gameWords = [
+            { word: "RELATIVITAS", hint: "Nama teori yang dicetuskan Einstein tahun 1905 dan 1915?" },
+            { word: "EINSTEIN", hint: "Siapa fisikawan berambut ikonik yang merumuskan E=mc²?" },
+            { word: "CAHAYA", hint: "Kecepatan mutlak di alam semesta, 300.000 km/s?" },
+            { word: "DILATASI", hint: "Fenomena waktu berjalan lebih lambat bagi pengamat yang bergerak cepat?" },
+            { word: "KONTRAKSI", hint: "Fenomena benda memendek searah geraknya saat mendekati kecepatan cahaya?" },
+            { word: "LORENTZ", hint: "Nama transformasi matematika untuk menghitung efek relativistik?" },
+            { word: "INERSIA", hint: "Kerangka acuan di mana hukum Newton berlaku (benda diam/gerak lurus beraturan)?" },
+            { word: "ACUAN", hint: "Titik pandang pengamat untuk mengukur posisi dan waktu?" },
+            { word: "POSTULAT", hint: "Ada dua asumsi dasar dalam relativitas khusus. Disebut apakah itu?" },
+            { word: "ENERGI", hint: "Apa yang setara dengan massa dikali kuadrat kecepatan cahaya?" },
+            { word: "MASSA", hint: "Besaran yang ternyata merupakan bentuk lain dari energi?" },
+            { word: "FOTON", hint: "Partikel tak bermassa yang bergerak dengan kecepatan cahaya?" },
+            { word: "KEMBAR", hint: "Nama paradoks terkenal: satu ke luar angkasa, satu di Bumi, usianya beda?" },
+            { word: "GAMMA", hint: "Simbol Yunani untuk faktor Lorentz (1 per akar 1 min v kuadrat per c kuadrat)?" },
+            { word: "MUTLAK", hint: "Dalam relativitas, waktu tidaklah ..., melainkan relatif." },
+            { word: "SIMULTAN", hint: "Istilah untuk dua kejadian yang terjadi bersamaan (menjadi tidak mutlak dalam relativitas)?" },
+            { word: "MICHELSON", hint: "Nama ilmuwan yang membuktikan bahwa eter itu tidak ada (percobaan ...-Morley)?" },
+            { word: "MINKOWSKI", hint: "Matematikawan yang menggabungkan ruang dan waktu menjadi 4 dimensi?" },
+            { word: "RUANGWAKTU", hint: "Anyaman 4 dimensi tempat kita berada menurut Einstein?" },
+            { word: "CEPAT", hint: "Agar efek relativitas terasa, benda harus bergerak sangat ...?" },
+            { word: "PANJANG", hint: "Besaran fisika yang menyusut dalam arah gerak?" },
+            { word: "WAKTU", hint: "Dimensi keempat." },
+            { word: "DIAM", hint: "Energi ... (E0) adalah energi yang dimiliki benda saat tidak bergerak." },
+            { word: "MOMENTUM", hint: "Besaran p = mv, yang rumusnya berubah menjadi p = gamma mv dalam relativitas?" },
+            { word: "BOM", hint: "Aplikasi destruktif dari pembuktian kesetaraan massa dan energi (nuklir)?" }
+        ];
+
+        // ==================== VARIABEL STATE ====================
+        let currentWordObj = {};
+        let score = 0;
+        let streak = 0;
+        let timeLeft = 10.00;
+        let timerInterval = null;
+        const TIME_LIMIT = 10.00; // 10 Detik
+
+        // ==================== DOM ELEMENTS ====================
+        const startScreen = document.getElementById('startScreen');
+        const gameScreen = document.getElementById('gameScreen');
+        const playBtn = document.getElementById('playBtn');
+        const quitBtn = document.getElementById('quitBtn');
+        const submitBtn = document.getElementById('submitGuess');
+        const skipBtn = document.getElementById('skipBtn');
+        const scrambledEl = document.getElementById('scrambledWord');
+        const hintEl = document.getElementById('wordHint');
+        const inputEl = document.getElementById('userGuess');
+        const msgEl = document.getElementById('gameMessage');
+        const scoreEl = document.getElementById('scoreValue');
+        const streakEl = document.getElementById('streakValue');
+        const timerTextEl = document.getElementById('timerNumber');
+        const timerBarEl = document.getElementById('timerBar');
+        const gameCardEl = document.getElementById('gameCard');
+
+        // ==================== NAVIGASI ====================
+        playBtn.addEventListener('click', () => {
+            startScreen.classList.remove('active');
+            gameScreen.classList.add('active');
+            score = 0; streak = 0;
+            updateScoreBoard();
+            initGameRound();
+        });
+
+        quitBtn.addEventListener('click', () => {
+            clearInterval(timerInterval);
+            gameScreen.classList.remove('active');
+            startScreen.classList.add('active');
+        });
+
+        // ==================== LOGIKA GAME ====================
+        function shuffleWord(word) {
+            let arr = word.split('');
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            if(arr.join('') === word) return shuffleWord(word);
+            return arr.join('');
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timeLeft = TIME_LIMIT;
+            updateTimerUI();
+
+            timerInterval = setInterval(() => {
+                timeLeft -= 0.01;
+                if (timeLeft <= 0) {
+                    timeLeft = 0;
+                    handleTimeOut();
+                }
+                updateTimerUI();
+            }, 10);
+        }
+
+        function updateTimerUI() {
+            timerTextEl.textContent = timeLeft.toFixed(2);
+            const percentage = (timeLeft / TIME_LIMIT) * 100;
+            timerBarEl.style.width = percentage + "%";
+            
+            if(percentage < 30) timerBarEl.style.background = "#ff3333";
+            else timerBarEl.style.background = "linear-gradient(90deg, #00eaff, #00ffaa)";
+        }
+
+        function handleTimeOut() {
+            clearInterval(timerInterval);
+            streak = 0;
+            updateScoreBoard();
+            
+            msgEl.textContent = "⏰ WAKTU HABIS! Jawab: " + currentWordObj.word;
+            msgEl.className = "msg-wrong";
+            gameCardEl.classList.add('shake-anim');
+            inputEl.disabled = true;
+
+            setTimeout(() => {
+                gameCardEl.classList.remove('shake-anim');
+                initGameRound();
+            }, 2500); 
+        }
+
+        function initGameRound() {
+            inputEl.value = '';
+            inputEl.disabled = false;
+            inputEl.focus();
+            msgEl.textContent = '';
+            
+            const randomIndex = Math.floor(Math.random() * gameWords.length);
+            currentWordObj = gameWords[randomIndex];
+            
+            scrambledEl.textContent = shuffleWord(currentWordObj.word);
+            scrambledEl.style.color = "#ffffff";
+            hintEl.textContent = currentWordObj.hint;
+
+            startTimer(); 
+        }
+
+        function checkGuess() {
+            const userGuess = inputEl.value.toUpperCase().trim();
+            
+            if (userGuess === currentWordObj.word) {
+                // BENAR
+                clearInterval(timerInterval);
+                const points = 10 + (streak * 2);
+                score += points;
+                streak++;
+                
+                msgEl.textContent = `✅ BENAR! (+${points})`;
+                msgEl.className = "msg-correct";
+                scrambledEl.textContent = currentWordObj.word;
+                scrambledEl.style.color = "#00ffaa";
+                
+                setTimeout(initGameRound, 1200);
+
+            } else {
+                // SALAH
+                gameCardEl.classList.add('shake-anim');
+                setTimeout(() => gameCardEl.classList.remove('shake-anim'), 300);
+                inputEl.value = '';
+                inputEl.focus();
+            }
+            updateScoreBoard();
+        }
+
+        function skipWord() {
+            clearInterval(timerInterval);
+            streak = 0;
+            msgEl.textContent = "⏩ LEWAT. Jawab: " + currentWordObj.word;
+            msgEl.className = "msg-wrong";
+            updateScoreBoard();
+            setTimeout(initGameRound, 1500);
+        }
+
+        function updateScoreBoard() {
+            scoreEl.textContent = score;
+            streakEl.textContent = streak;
+        }
+
+        // ==================== EVENTS ====================
+        submitBtn.addEventListener('click', checkGuess);
+        skipBtn.addEventListener('click', skipWord);
+        inputEl.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') checkGuess();
+        });
+
+    </script>
+</body>
+</html>
+
+
